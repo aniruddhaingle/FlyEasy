@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: flyeasy-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - flyeasy-network
+
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: flyeasy-api
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://mongodb:27017/flyeasy
+      - JWT_SECRET=super_secret_jwt_key_12345
+      - JWT_EXPIRE=7d
+      - FLIGHT_SUPPLIER_MODE=database
+      - HOTEL_SUPPLIER_MODE=database
+      - CAB_SUPPLIER_MODE=database
+    depends_on:
+      - mongodb
+    networks:
+      - flyeasy-network
+
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: flyeasy-web
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - flyeasy-network
+
+volumes:
+  mongo-data:
+
+networks:
+  flyeasy-network:
+    driver: bridge

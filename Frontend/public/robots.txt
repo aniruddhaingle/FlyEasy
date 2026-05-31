@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://flyeasy.com/sitemap.xml
+
+# Disallow admin pages
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard/
+
+# Allow search engines to crawl main pages
+Allow: /
+Allow: /flights
+Allow: /hotels
+Allow: /packages
+Allow: /about
+Allow: /contact

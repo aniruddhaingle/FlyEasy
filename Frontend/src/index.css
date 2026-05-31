@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════════ */
+/* FLYEASY DESIGN SYSTEM — Warm Amber + Deep Navy           */
+/* ══════════════════════════════════════════════════════════ */
+
+:root {
+  --fe-primary: #f59e0b;
+  --fe-primary-dark: #d97706;
+  --fe-accent: #f97316;
+  --fe-warm: #fbbf24;
+  --fe-dark: #0c1222;
+  --fe-dark-mid: #1a2332;
+  --fe-surface: #f8f9fb;
+  --fe-glass: rgba(255, 255, 255, 0.03);
+  --fe-glass-dark: rgba(12, 18, 34, 0.7);
+  --fe-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: #1e293b;
+  background: var(--fe-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { 
+  background: #cbd5e1; 
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+*:focus-visible { 
+  outline: 2px solid var(--fe-primary); 
+  outline-offset: 2px; 
+}
+
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: none !important;
+}
+
+/* Custom Autofill styling to prevent browser default orange/blue highlights and yellow background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* ══════════════════════════════════════════════════════════ */
+/* ANIMATIONS                                                */
+/* ══════════════════════════════════════════════════════════ */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.anim-fade-up { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-scale-in { animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-float { animation: float 4s ease-in-out infinite; }
+
+.shimmer-effect {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 80ms; }
+.stagger > *:nth-child(3) { animation-delay: 160ms; }
+.stagger > *:nth-child(4) { animation-delay: 240ms; }
+.stagger > *:nth-child(5) { animation-delay: 320ms; }
+.stagger > *:nth-child(6) { animation-delay: 400ms; }
+
+/* ══════════════════════════════════════════════════════════ */
+/* PREMIUM COMPONENTS                                        */
+/* ══════════════════════════════════════════════════════════ */
+
+.glass-dark, .glass {
+  background: var(--fe-glass-dark);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--fe-glass-border);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg shadow-amber-500/25 active:scale-95;
+    @apply hover:from-amber-600 hover:to-orange-600 hover:shadow-xl hover:shadow-amber-500/40;
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-2xl border border-gray-100/50 transition-all duration-300;
+    @apply shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+  }
+
+  .card-elevated:hover {
+    @apply shadow-[0_20px_50px_rgb(0,0,0,0.08)] border-gray-200/60 -translate-y-1;
+  }
+}
